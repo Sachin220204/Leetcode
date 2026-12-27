@@ -18,8 +18,7 @@ class Solution {
 public:
     Node* copyRandomList(Node* head) {
         if (!head) return nullptr;
-        
-        // Step 1: Create clone nodes and insert them next to original nodes
+
         Node* curr = head;
         while (curr) {
             Node* nextNode = curr->next;
@@ -28,8 +27,7 @@ public:
             clone->next = nextNode;
             curr = nextNode;
         }
-        
-        // Step 2: Assign random pointers for the cloned nodes
+ 
         curr = head;
         while (curr) {
             if (curr->random) {
@@ -37,8 +35,7 @@ public:
             }
             curr = curr->next->next;
         }
-        
-        // Step 3: Separate the original and cloned lists
+
         curr = head;
         Node* cloneHead = head->next;
         while (curr) {
